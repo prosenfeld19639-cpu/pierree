@@ -76,8 +76,8 @@ app.post('/action', async (req, res) => {
     if (type === 'key') await p.keyboard.press(key);
     if (type === 'scroll') await p.mouse.wheel(0, dy);
     if (type === 'back') await p.goBack();
-    await p.waitForTimeout(600);
-    const img = await p.screenshot({ type: 'jpeg', quality: 60 });
+    await p.waitForTimeout(75);
+    const img = await p.screenshot({ type: 'jpeg', quality: 40 });
     res.json({ img: img.toString('base64'), url: p.url() });
   } catch (e) { res.status(500).json({ error: e.message.split('\n')[0] }); }
 });
