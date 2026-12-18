@@ -152,7 +152,7 @@ app.post('/pointer', (req, res) => {
   });
 });
 
-app.post('/ai',, async (req, res) => {
+app.post('/ai', async (req, res) => {
   try {
     if (!AI_KEY || !AI_MODEL) return res.status(500).json({ error: 'AI_KEY ou AI_MODEL non configuré sur Render' });
     let messages = req.body.messages.slice(-12);
