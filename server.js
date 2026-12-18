@@ -137,21 +137,6 @@ app.post('/action', async (req, res) => {
   } catch (e) { res.status(500).json({ error: e.message.split('\n')[0] }); }
 });
 
-// Événements souris bruts pour le glisser-déposer (hors file d'attente, sérialisés)
-let pqueue = Promise.resolve();
-app.post('/pointer', (req, res) => {
-  pqueue = pqueue.then(async () => {
-    try {
-      const p = await getPage();
-      const { type, x, y } = req.body;
-      if (type === 'down') { await p.mouse.move(x, y); await p.mouse.down(); }
-      if (type === 'move') await p.mouse.move(x, y);
-      if (type === 'up') { await p.mouse.move(x, y); await p.mouse.up(); }
-      res.json({ ok: true });
-    } catch (e) { res.status(500).json({ error: e.message.split('\n')[0] }); }
-  });
-});
-
 app.post('/ai', async (req, res) => {
   try {
     if (!AI_KEY || !AI_MODEL) return res.status(500).json({ error: 'AI_KEY ou AI_MODEL non configuré sur Render' });
